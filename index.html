@@ -202,7 +202,57 @@ dl{margin:0}dl div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding
 @media(prefers-reduced-motion:no-preference){.view.on>header .la{animation:twa 2.6s ease-in-out infinite}.view.on>header .lb{animation:twa 2.6s ease-in-out 1.3s infinite}@keyframes twa{0%,100%{opacity:1}50%{opacity:.35}}}
 .vt h2{font-family:"Jua","Hahmlet",serif;font-weight:400;letter-spacing:.5px;font-size:clamp(34px,8.6vw,46px);text-shadow:0 3px 0 rgba(179,22,43,.9),0 0 18px rgba(255,207,92,.25)}
 .vt svg{filter:drop-shadow(0 0 8px rgba(255,207,92,.45))}.view>header .back{color:#fff}.view>header p{color:#e3efeb;max-width:36em}
-.view>header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:var(--snow);border-radius:10px 10px 0 0}</style><script>document.documentElement.classList.add('js')</script></head><body>
+.view>header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:var(--snow);border-radius:10px 10px 0 0}
+.sn{position:fixed;left:0;top:0;z-index:60;width:76px;touch-action:none;will-change:transform;pointer-events:none}
+.sn[hidden],body.inside .sn{display:none}
+.sn-btn{pointer-events:auto;display:block;width:76px;height:92px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.sn-btn:focus-visible{outline:3px solid #f2c14e;outline-offset:2px;border-radius:12px}
+.sn.drag .sn-btn{cursor:grabbing}
+.sn-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.sn-shadow{fill:rgba(0,0,0,.28)}
+.sn.flip .sn-btn .sn-svg{transform:scaleX(-1)}
+.sn-bub{pointer-events:auto;position:absolute;bottom:96px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffaf0;color:#7a1020;font:700 13px/1.2 inherit;font-family:inherit;padding:8px 12px;border-radius:14px;border:2px solid #f2c14e;box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer;transition:opacity .3s,transform .3s}
+.sn-bub::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:#f2c14e;border-bottom:0}
+.sn.edgeL .sn-bub{left:0;transform:none}.sn.edgeL .sn-bub::after{left:34px}
+.sn.edgeR .sn-bub{left:auto;right:0;transform:none}.sn.edgeR .sn-bub::after{left:auto;right:28px}
+.sn.quiet .sn-bub{opacity:0;pointer-events:none}
+.sn.walk .sn-legL{animation:snLeg .36s ease-in-out infinite alternate;transform-origin:32px 72px}
+.sn.walk .sn-legR{animation:snLeg .36s ease-in-out infinite alternate-reverse;transform-origin:48px 72px}
+.sn.walk .sn-body{animation:snBob .36s ease-in-out infinite alternate}
+.sn:not(.walk) .sn-armR{animation:snWave 1.4s ease-in-out infinite;transform-origin:63px 47px}
+.sn-pom{animation:snPom 1.1s ease-in-out infinite alternate;transform-origin:63px 23px}
+.sn-eyes{animation:snBlink 4s infinite;transform-origin:40px 25px}
+@keyframes snLeg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes snBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes snWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes snPom{from{transform:translateY(0)}to{transform:translateY(2px)}}
+@keyframes snBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.sn.hop .sn-btn{animation:snHop .5s ease}
+@keyframes snHop{40%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.sn *{animation:none!important}}
+.sn-dlg{width:min(560px,100vw - 20px);max-height:min(86vh,760px);padding:0;border:0;border-radius:20px;background:#fffaf0;color:#2a1a12;box-shadow:0 20px 50px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden}
+.sn-dlg[open]{display:flex}
+.sn-dlg::backdrop{background:rgba(6,24,18,.6)}
+.sn-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#12402f;color:#fff}
+.sn-hd b{display:block;font-size:16px}.sn-hd small{opacity:.75;font-size:12px}
+.sn-mini{width:38px;height:46px;flex:none}.sn-mini .sn-shadow{display:none}
+.sn-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.sn-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.sn-m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.sn-m.me{align-self:flex-end;background:#b3122a;color:#fff;border-bottom-right-radius:5px}
+.sn-m.ai{align-self:flex-start;background:#fff;border:1px solid #ecdcc0;border-bottom-left-radius:5px}
+.sn-m.ai a{color:#b3122a;font-weight:700}
+.sn-m.wait{color:#8a6d4a}.sn-m.wait::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:snDots 1.2s steps(4) infinite}
+@keyframes snDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.sn-m.err{background:#fde8e8;border-color:#f3b4b4}
+.sn-sug[hidden]{display:none}
+.sn-sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.sn-sug button{border:1px solid #e3cfa8;background:#fff;color:#7a1020;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.sn-in{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ecdcc0;background:#fff}
+.sn-in input{flex:1;min-width:0;border:1px solid #d9c49c;border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
+.sn-in button{border:0;border-radius:12px;background:#12402f;color:#fff;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+.sn-in button:disabled{opacity:.5}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
 <!-- Lucian UX/UI Prompt #364 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#364 -->
 <!-- Lucian UX/UI Prompt #014 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#014 -->
 <!-- Lucian UX/UI Prompt #018 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#018 -->
@@ -668,6 +718,122 @@ function drawHome(){const V=cache.votes,ol=$$('hvList');if(!ol)return;const rows
 S.on('votes',drawHome);
 
 meUI();setInterval(()=>{drawMemos()},60000);})();}
+</script><div class="sn" id="santa" hidden>
+ <button type="button" class="sn-bub" id="santaBub">무엇이든 물어보세요</button>
+ <button type="button" class="sn-btn" id="santaBtn" aria-label="산타에게 물어보기"><svg viewBox="0 0 80 96" aria-hidden="true" class="sn-svg">
+<ellipse class="sn-shadow" cx="40" cy="92" rx="20" ry="3.5"/>
+<g class="sn-body">
+ <g class="sn-legL"><rect x="27" y="70" width="10" height="14" rx="3" fill="#b3122a"/><rect x="25" y="81" width="14" height="7" rx="3.5" fill="#1d1d1d"/></g>
+ <g class="sn-legR"><rect x="43" y="70" width="10" height="14" rx="3" fill="#b3122a"/><rect x="41" y="81" width="14" height="7" rx="3.5" fill="#1d1d1d"/></g>
+ <path d="M14 66 Q12 42 40 40 Q68 42 66 66 Q66 76 40 76 Q14 76 14 66Z" fill="#d61f37"/>
+ <rect x="16" y="60" width="48" height="7" fill="#1d1d1d"/><rect x="35" y="59" width="10" height="9" rx="1.5" fill="#f2c14e"/><rect x="38" y="61.5" width="4" height="4" fill="#1d1d1d"/>
+ <path d="M38 41 L42 41 L42 76 L38 76Z" fill="#fff" opacity=".9"/>
+ <g class="sn-armL"><path d="M17 47 Q6 55 9 64" stroke="#d61f37" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="9" cy="65" r="4.5" fill="#fff"/></g>
+ <g class="sn-armR"><path d="M63 47 Q74 40 72 30" stroke="#d61f37" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="72" cy="28" r="4.5" fill="#fff"/></g>
+ <circle cx="40" cy="27" r="14" fill="#f6cfb2"/>
+ <path d="M24 28 Q26 52 40 54 Q54 52 56 28 Q50 36 40 35 Q30 36 24 28Z" fill="#fff"/>
+ <path d="M32 36 Q36 33 40 36 Q44 33 48 36 Q44 39 40 37 Q36 39 32 36Z" fill="#f4f4f4" stroke="#ddd" stroke-width=".6"/>
+ <circle cx="40" cy="31" r="3" fill="#ef8f86"/>
+ <g class="sn-eyes"><ellipse cx="34.5" cy="25.5" rx="1.8" ry="2.2" fill="#2a1a12"/><ellipse cx="45.5" cy="25.5" rx="1.8" ry="2.2" fill="#2a1a12"/></g>
+ <circle cx="30" cy="30" r="2.4" fill="#f59c9c" opacity=".55"/><circle cx="50" cy="30" r="2.4" fill="#f59c9c" opacity=".55"/>
+ <path d="M25 19 Q30 3 46 6 Q60 9 63 22 L58 23 Q52 13 40 15 Q30 16 28 21Z" fill="#d61f37"/>
+ <rect x="23" y="17" width="34" height="7" rx="3.5" fill="#fff"/>
+ <circle class="sn-pom" cx="63" cy="23" r="4.6" fill="#fff"/>
+</g></svg></button>
+</div>
+<dialog class="sn-dlg" id="santaDlg" aria-labelledby="santaT">
+ <div class="sn-hd"><span class="sn-mini"><svg viewBox="0 0 80 96" aria-hidden="true" class="sn-svg">
+<ellipse class="sn-shadow" cx="40" cy="92" rx="20" ry="3.5"/>
+<g class="sn-body">
+ <g class="sn-legL"><rect x="27" y="70" width="10" height="14" rx="3" fill="#b3122a"/><rect x="25" y="81" width="14" height="7" rx="3.5" fill="#1d1d1d"/></g>
+ <g class="sn-legR"><rect x="43" y="70" width="10" height="14" rx="3" fill="#b3122a"/><rect x="41" y="81" width="14" height="7" rx="3.5" fill="#1d1d1d"/></g>
+ <path d="M14 66 Q12 42 40 40 Q68 42 66 66 Q66 76 40 76 Q14 76 14 66Z" fill="#d61f37"/>
+ <rect x="16" y="60" width="48" height="7" fill="#1d1d1d"/><rect x="35" y="59" width="10" height="9" rx="1.5" fill="#f2c14e"/><rect x="38" y="61.5" width="4" height="4" fill="#1d1d1d"/>
+ <path d="M38 41 L42 41 L42 76 L38 76Z" fill="#fff" opacity=".9"/>
+ <g class="sn-armL"><path d="M17 47 Q6 55 9 64" stroke="#d61f37" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="9" cy="65" r="4.5" fill="#fff"/></g>
+ <g class="sn-armR"><path d="M63 47 Q74 40 72 30" stroke="#d61f37" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="72" cy="28" r="4.5" fill="#fff"/></g>
+ <circle cx="40" cy="27" r="14" fill="#f6cfb2"/>
+ <path d="M24 28 Q26 52 40 54 Q54 52 56 28 Q50 36 40 35 Q30 36 24 28Z" fill="#fff"/>
+ <path d="M32 36 Q36 33 40 36 Q44 33 48 36 Q44 39 40 37 Q36 39 32 36Z" fill="#f4f4f4" stroke="#ddd" stroke-width=".6"/>
+ <circle cx="40" cy="31" r="3" fill="#ef8f86"/>
+ <g class="sn-eyes"><ellipse cx="34.5" cy="25.5" rx="1.8" ry="2.2" fill="#2a1a12"/><ellipse cx="45.5" cy="25.5" rx="1.8" ry="2.2" fill="#2a1a12"/></g>
+ <circle cx="30" cy="30" r="2.4" fill="#f59c9c" opacity=".55"/><circle cx="50" cy="30" r="2.4" fill="#f59c9c" opacity=".55"/>
+ <path d="M25 19 Q30 3 46 6 Q60 9 63 22 L58 23 Q52 13 40 15 Q30 16 28 21Z" fill="#d61f37"/>
+ <rect x="23" y="17" width="34" height="7" rx="3.5" fill="#fff"/>
+ <circle class="sn-pom" cx="63" cy="23" r="4.6" fill="#fff"/>
+</g></svg></span><div><b id="santaT">산타에게 물어보기</b><small>이 사이트 내용으로 답해요</small></div><button type="button" class="sn-x" id="santaX" aria-label="닫기">×</button></div>
+ <div class="sn-log" id="santaLog" aria-live="polite"></div>
+ <div class="sn-sug" id="santaSug">
+  <button type="button">26일 일정 알려줘</button><button type="button">지금 뭐 해야 돼?</button><button type="button">가고 싶은 곳 1등은?</button><button type="button">강진 반값 환급 받는 법</button>
+ </div>
+ <form class="sn-in" id="santaF"><input id="santaQ" autocomplete="off" placeholder="예: 여수에서 비 오면 어디 가?" aria-label="질문"><button id="santaGo">보내기</button></form>
+</dialog><script>
+(()=>{const box=document.getElementById('santa');if(!box)return;const btn=document.getElementById('santaBtn'),bub=document.getElementById('santaBub');
+const dlg=document.getElementById('santaDlg'),log=document.getElementById('santaLog'),form=document.getElementById('santaF'),q=document.getElementById('santaQ'),goB=document.getElementById('santaGo'),sug=document.getElementById('santaSug');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const W=76,H=92;
+let x=innerWidth-W-14,y=innerHeight-H-24,tx=x,ty=y,rest=60,dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0,last=performance.now();
+const area=()=>{const top=Math.max(130,innerHeight*.42);return{x0:6,x1:innerWidth-W-6,y0:top,y1:innerHeight-H-12}};
+const clamp=()=>{const a=area();x=Math.min(Math.max(x,a.x0),a.x1);y=Math.min(Math.max(y,Math.min(a.y0,a.y1)),a.y1)};
+const pick=()=>{const a=area();tx=a.x0+Math.random()*(a.x1-a.x0);ty=a.y0+Math.random()*Math.max(0,a.y1-a.y0)};
+const place=()=>{box.style.transform=`translate(${x}px,${y}px)`;box.classList.toggle('edgeL',x<70);box.classList.toggle('edgeR',x>innerWidth-W-70)};
+box.hidden=false;clamp();place();
+const tick=t=>{const dt=Math.min(50,t-last)/16.67;last=t;
+ if(!dragging&&!dlg.open&&!document.body.classList.contains('inside')&&!document.hidden){
+  if(rest>0){rest-=dt;box.classList.remove('walk')}
+  else{const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);
+   if(d<2){rest=120+Math.random()*240;if(Math.random()<.35){box.classList.add('hop');setTimeout(()=>box.classList.remove('hop'),520)}pick()}
+   else{const s=Math.min(d,1.1*dt);x+=dx/d*s;y+=dy/d*s;box.classList.add('walk');if(Math.abs(dx)>1)box.classList.toggle('flip',dx<0);place()}}}
+ requestAnimationFrame(tick)};
+if(!RM){pick();requestAnimationFrame(tick)}
+addEventListener('resize',()=>{clamp();place()});
+// 말풍선은 잠깐 쉬었다가 다시 나옴
+let bubOn=true;setInterval(()=>{if(dragging)return;bubOn=!bubOn;box.classList.toggle('quiet',!bubOn)},8000);
+btn.addEventListener('pointerdown',e=>{dragging=true;moved=false;sx=e.clientX;sy=e.clientY;ox=x;oy=y;btn.setPointerCapture(e.pointerId);box.classList.add('drag');box.classList.remove('walk')});
+btn.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>6)moved=true;if(!moved)return;x=Math.min(Math.max(ox+dx,0),innerWidth-W);y=Math.min(Math.max(oy+dy,0),innerHeight-H);place()});
+const end=()=>{if(!dragging)return;dragging=false;box.classList.remove('drag');if(moved){rest=200;tx=x;ty=y}};
+btn.addEventListener('pointerup',end);btn.addEventListener('pointercancel',end);
+btn.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;return}open()});
+bub.addEventListener('click',open);
+document.getElementById('santaX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const VIEWS={yeosu:'여수',road:'강진 가는 길',gangjin:'강진',gwangju:'광주 가는 길',todo:'미리 할 일',xmas:'축제',pick:'함께',save:'기타'};
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(yeosu|road|gangjin|gwangju|todo|xmas|pick|save)\]\]/g,(m,v)=>`<a href="#${v}" data-sn-go>${VIEWS[v]} 보기</a>`).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const add=(cls,html)=>{const d=document.createElement('div');d.className='sn-m '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+log.addEventListener('click',e=>{const a=e.target.closest('a[data-sn-go]');if(a){dlg.close()}});
+let hist=[],ctx='',ctxAt=0;
+function open(){if(!log.children.length)add('ai',fmt('호호호! 이번 여수·강진 여행 사이트 내용을 다 읽고 왔어요.\n일정, 식당, 정산, 준비물, 가고 싶은 곳 투표처럼 궁금한 걸 물어보세요.'));dlg.showModal();setTimeout(()=>q.focus(),50)}
+const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('script,style,svg,dialog,.letters-all,.sn,button,select,input,textarea,.mstrip').forEach(n=>n.remove());return c.textContent.replace(/[ \t ]+/g,' ').replace(/\s*\n\s*/g,'\n').replace(/\n{2,}/g,'\n').trim()};
+const buildCtx=()=>{if(ctx&&Date.now()-ctxAt<60000)return ctx;const parts=[];const home=document.getElementById('home');if(home)parts.push('## 홈\n'+clean(home));
+ document.querySelectorAll('section.view').forEach(v=>{parts.push('## '+(VIEWS[v.id]||v.id)+' [['+v.id+']]\n'+clean(v))});
+ let s=parts.join('\n\n');if(s.length>90000)s=s.slice(0,90000);ctx=s;ctxAt=Date.now();return s};
+const me=()=>{try{return localStorage.getItem('yg-me')||''}catch(e){return''}};
+const prompt=qs=>{const now=new Date();const d=now.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'full',timeStyle:'short'});
+ return `너는 2026 여수·강진 크리스마스 여행 안내 사이트 속 친절한 산타 도우미다. 아래 [사이트 내용]만 근거로 한국어로 답한다.
+여행: 2026-12-24(목)~27(일), 4명. 재현팀(재현·예빈, KTX), 태현팀(태현·은영, 자차).
+지금 시각: ${d}. 질문한 사람: ${me()||'모름'}${me()?' ('+(/재현|예빈/.test(me())?'재현팀':'태현팀')+')':''}.
+규칙:
+- 사이트에 있는 정보(장소, 시간, 가격, 주소, 전화, 링크, 투표·메모·정산 현황)를 우선 쓰고, 사이트에 없으면 "사이트에는 없는 내용"이라고 밝힌 뒤 일반 상식으로 짧게 덧붙인다. 지어내지 않는다.
+- 휴대폰 화면 기준으로 짧게: 핵심 먼저, 필요하면 "- " 목록. 마크다운은 **굵게**만 쓴다. 표·제목(#) 금지.
+- 관련 메뉴로 안내할 때는 [[yeosu]] [[road]] [[gangjin]] [[gwangju]] [[todo]] [[xmas]] [[pick]] [[save]] 중 맞는 것을 문장 끝에 붙인다(각 섹션 제목 옆 표시 참고).
+- 말투는 다정한 존댓말, 가끔 "호호호" 정도만.
+
+[사이트 내용]
+${buildCtx()}
+
+[이전 대화]
+${hist.slice(-8).map(h=>(h.r==='u'?'사용자: ':'산타: ')+h.t).join('\n')||'(없음)'}
+
+사용자: ${qs}
+산타:`};
+async function ask(qs){qs=qs.trim();if(!qs)return;add('me',esc(qs));q.value='';sug.hidden=true;goB.disabled=true;const w=add('ai wait','생각하는 중');
+ try{const api=window.YGapi;if(!api||!api.ai)throw new Error('offline');let a=await api.ai(prompt(qs),false);a=String(a||'').trim()||'음… 답을 못 찾았어요. 다르게 물어봐 주세요.';
+  w.className='sn-m ai';w.innerHTML=fmt(a);hist.push({r:'u',t:qs},{r:'a',t:a})}
+ catch(e){console.warn('santa',e);w.className='sn-m ai err';w.textContent=(e&&e.message==='offline')?'인터넷에 연결되면 대답할 수 있어요.':'지금은 대답이 어려워요. 잠시 후 다시 물어봐 주세요.'}
+ goB.disabled=false;log.scrollTop=log.scrollHeight;q.focus()}
+form.addEventListener('submit',e=>{e.preventDefault();ask(q.value)});
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+})();
 </script><script type="module">
 const cfg={"apiKey": "AIzaSyApQgvz0t6nW99fN8dFPKXOaPrQEOf7m40", "authDomain": "yeosu-trip.firebaseapp.com", "projectId": "yeosu-trip", "storageBucket": "yeosu-trip.firebasestorage.app", "messagingSenderId": "1074181560201", "appId": "1:1074181560201:web:fd76dab0142a9bd7277358"};const TRIP="trip2026";
 if(cfg&&cfg.projectId){(async()=>{try{
@@ -679,7 +845,7 @@ const api={put:(c,id,d)=>F.setDoc(ref(c,id),d,{merge:true}),del:(c,id)=>F.delete
 get:async(c,id)=>{const s=await F.getDoc(ref(c,id));return s.exists()?s.data():null},
 tog:(c,id,field,on,me,excl)=>{const d={[field]:on?F.arrayUnion(me):F.arrayRemove(me),at:Date.now(),lastBy:me};(excl||[]).forEach(f=>d[f]=F.arrayRemove(me));return F.setDoc(ref(c,id),d,{merge:true})},
 listen:(c,cb)=>F.onSnapshot(F.collection(db,base+c),s=>{const o={};s.forEach(x=>o[x.id]=x.data());cb(o)},e=>console.warn('sync',e)),
-ai:async(prompt)=>{const AI=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js');const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});let err;for(const md of ['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-3-flash','gemini-2.5-flash-lite']){try{const m=AI.getGenerativeModel(ai,{model:md,generationConfig:{responseMimeType:'application/json',temperature:0.6}});const r=await m.generateContent(prompt);return r.response.text()}catch(e){err=e;console.warn('AI model',md,e&&e.message);if(!/404|not found|no longer|not supported/i.test(String(e&&e.message)))break}}throw err}};
-const go=()=>window.YGcloud?window.YGcloud(api):setTimeout(go,100);go();
+ai:async(prompt,json=true)=>{const AI=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js');const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});let err;for(const md of ['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-3-flash','gemini-2.5-flash-lite']){try{const m=AI.getGenerativeModel(ai,{model:md,generationConfig:json?{responseMimeType:'application/json',temperature:0.6}:{temperature:0.5,maxOutputTokens:1200}});const r=await m.generateContent(prompt);return r.response.text()}catch(e){err=e;console.warn('AI model',md,e&&e.message);if(!/404|not found|no longer|not supported/i.test(String(e&&e.message)))break}}throw err}};
+window.YGapi=api;const go=()=>window.YGcloud?window.YGcloud(api):setTimeout(go,100);go();
 }catch(e){console.warn('firebase off',e)}})()}
 </script></body></html>
