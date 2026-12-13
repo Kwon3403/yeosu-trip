@@ -679,7 +679,7 @@ const api={put:(c,id,d)=>F.setDoc(ref(c,id),d,{merge:true}),del:(c,id)=>F.delete
 get:async(c,id)=>{const s=await F.getDoc(ref(c,id));return s.exists()?s.data():null},
 tog:(c,id,field,on,me,excl)=>{const d={[field]:on?F.arrayUnion(me):F.arrayRemove(me),at:Date.now(),lastBy:me};(excl||[]).forEach(f=>d[f]=F.arrayRemove(me));return F.setDoc(ref(c,id),d,{merge:true})},
 listen:(c,cb)=>F.onSnapshot(F.collection(db,base+c),s=>{const o={};s.forEach(x=>o[x.id]=x.data());cb(o)},e=>console.warn('sync',e)),
-ai:async(prompt)=>{const AI=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js');const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});const m=AI.getGenerativeModel(ai,{model:'gemini-2.5-flash',generationConfig:{responseMimeType:'application/json',temperature:0.6}});const r=await m.generateContent(prompt);return r.response.text()}};
+ai:async(prompt)=>{const AI=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js');const ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});let err;for(const md of ['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-3-flash','gemini-2.5-flash-lite']){try{const m=AI.getGenerativeModel(ai,{model:md,generationConfig:{responseMimeType:'application/json',temperature:0.6}});const r=await m.generateContent(prompt);return r.response.text()}catch(e){err=e;console.warn('AI model',md,e&&e.message);if(!/404|not found|no longer|not supported/i.test(String(e&&e.message)))break}}throw err}};
 const go=()=>window.YGcloud?window.YGcloud(api):setTimeout(go,100);go();
 }catch(e){console.warn('firebase off',e)}})()}
 </script></body></html>
