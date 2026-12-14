@@ -128,7 +128,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding
 .tg-copy{width:100%;min-height:46px;border:0;border-radius:12px;background:#fee500;color:#191600;font-weight:700;font-size:15px}
 .tg-up{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#1a5c54;color:#fff;font:400 19px "Jua",serif;cursor:pointer}.tg-up input{position:absolute;opacity:0;width:1px;height:1px}.tg-up.off{background:#b9b3a6;cursor:not-allowed}.tg-up:focus-within{outline:3px solid #b3162b}
 .tg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}.tg-grid button{position:relative;padding:0;border:0;background:#e6f0ec;aspect-ratio:1;border-radius:8px;overflow:hidden}.tg-grid img{width:100%;height:100%;object-fit:cover;display:block}.tg-grid span{position:absolute;left:4px;bottom:4px;padding:1px 6px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px}
-.vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.vt button{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:0;border-radius:16px;background:#f1efe6;color:#4d4638;font:700 13px "Noto Sans KR",sans-serif;cursor:pointer}.vt button[aria-pressed="true"]{background:#1a5c54;color:#fff}.vt button.vd[aria-pressed="true"]{background:#6b665c}.vt .vf{font-size:12.5px;color:#b3162b;font-weight:700}
+.rk li .rv{grid-column:2/-1;margin:0 0 8px;gap:5px}.rk li .rv button{min-height:30px;padding:0 9px;font-size:12.5px}.rk li .rv .vf{font-size:12px}.vt button.vh[aria-pressed="true"]{background:#b3122a}.vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.vt button{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:0;border-radius:16px;background:#f1efe6;color:#4d4638;font:700 13px "Noto Sans KR",sans-serif;cursor:pointer}.vt button[aria-pressed="true"]{background:#1a5c54;color:#fff}.vt button.vd[aria-pressed="true"]{background:#6b665c}.vt .vf{font-size:12.5px;color:#b3162b;font-weight:700}
 .tg-gate{width:min(420px,calc(100% - 28px));padding:0;border:0;border-radius:20px;background:#fffdf6;color:#2a1d14;box-shadow:0 20px 60px rgba(0,0,0,.5)}.tg-gate::backdrop{background:rgba(8,30,26,.82)}
 .tg-gate-in{padding:22px 20px 20px;text-align:center}.tg-gate-k{margin:0;font:400 15px "Jua",serif;color:#b3162b}.tg-gate h2{margin:2px 0 6px;font:400 30px "Jua",serif;color:#1a5c54}.tg-gate p{margin:0 0 14px;font-size:14px;color:#6b665c}
 .tg-gate-g{margin-top:10px;text-align:left}.tg-gate-g b{display:block;font-size:13px;color:#7a7365;margin:0 0 6px 2px}.tg-gate-g div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tg-gate-g button{min-height:58px;border:0;border-radius:14px;background:#b3162b;color:#fff;font:400 22px "Jua",serif}.tg-gate-g:last-child button{background:#1a5c54}.tg-gate-g button:focus-visible{outline:3px solid #e8c86a;outline-offset:2px}
@@ -286,7 +286,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding
 
 
 <h3 class="h sec" id="tg-pick">가고 싶은 곳 순위 <small>다 같이 투표한 결과</small></h3>
-<p class="sm">점수: ♥ 찜 1점, 👍 좋아요 1점, 👎 싫어요 −1점. 여수, 강진 메뉴의 갈 만한 곳이나 여기서 바로 누르세요.</p>
+<p class="sm">점수는 👍 좋아요 +1점, 👎 싫어요 −1점. ♥ 찜은 점수 없이 표시만 돼요. 여수, 강진 메뉴의 갈 만한 곳, AI 추천, 인기 순위에서 누르세요.</p>
 <ol class="tg-rank" id="tgRank"></ol>
 <h3 class="h sec" id="tg-plan">AI 일정 만들기 <small>차로 다니는 하루</small></h3>
 <p class="sm">출발과 도착만 정하면 AI가 우리 투표 결과(가고 싶은 곳)를 먼저 넣어 일정을 짜요. 만든 일정은 여기 저장되고 카톡으로 보낼 수 있어요.</p>
@@ -581,6 +581,11 @@ const PL={};document.querySelectorAll('.pls li[data-id]').forEach(li=>{const id=
  const hb=li.querySelector('.hb');if(hb)hb.addEventListener('click',()=>setTimeout(()=>{const on=hb.getAttribute('aria-pressed')==='true';need(()=>S.tog('votes',id,'fav',on))},0))});
 
 const OPEN=new Set();
+(()=>{const norm=x=>String(x).replace(/\(.*?\)/g,'').replace(/\s+/g,'');const byN={};Object.keys(PL).forEach(k=>{byN[norm(PL[k].n)]=k});
+ document.querySelectorAll('.view ol.rk li').forEach(li=>{if(li.querySelector('.rv'))return;const a=li.querySelector('a');if(!a)return;const v=li.closest('.view');const nm=a.textContent.trim();let key=byN[norm(nm)];
+  if(!key){key=sid(nm);const hh=(()=>{let x=li.closest('ol');let p=x&&x.previousElementSibling;while(p&&!/^H4$/.test(p.tagName)&&!p.classList.contains('rsrc'))p=p.previousElementSibling;return p?p.textContent.replace(/\s+/g,' ').trim():''})();const sp=li.querySelector('span');
+   PL[key]={n:nm,v:v?v.id:'',t:(v&&v.querySelector('h2'))?v.querySelector('h2').textContent.trim():'',d:(hh?hh+'. ':'')+(sp?sp.textContent.trim():''),h:a.href,k:''};byN[norm(nm)]=key}
+  const rv=document.createElement('div');rv.className='rv vt';rv.dataset.pid=key;rv.innerHTML='<button type="button" class="vh" data-k="fav" aria-pressed="false" aria-label="'+esc(nm)+' 찜">♥ <i>0</i></button><button type="button" data-k="up" aria-pressed="false" aria-label="좋아요">👍 <i>0</i></button><button type="button" class="vd" data-k="down" aria-pressed="false" aria-label="싫어요">👎 <i>0</i></button><span class="vf"></span>';li.appendChild(rv)})})();
 function detHTML(key,v){const p=PL[key]||{n:key,t:'',d:'',h:'',v:''};const f=v.fav||[],u=v.up||[],d=v.down||[];const row=(ic,lb,a)=>a.length?`<p class="pd-who"><span>${ic} ${lb}</span>${esc(a.join(', '))}</p>`:'';
  const q='https://search.naver.com/search.naver?where=image&query='+encodeURIComponent(p.t+' '+p.n);
  return`<div class="pd">${p.d?`<p class="pd-d">${esc(p.d)}</p>`:''}${p.k?`<p class="pd-k">${esc(p.t)} · ${esc(p.k)}</p>`:''}${row('♥','찜',f)}${row('👍','좋아요',u)}${row('👎','싫어요',d)}<div class="pd-a">${p.h&&p.h.startsWith('https://')?`<a href="${esc(p.h)}" target="_blank" rel="noopener">지도와 리뷰</a>`:''}<a href="${esc(q)}" target="_blank" rel="noopener">사진 보기</a>${p.v?`<a href="#${esc(p.v)}" data-golist="${esc(p.v)}">${esc(p.t)} 목록에서 보기</a>`:''}</div></div>`}
@@ -590,8 +595,8 @@ const XC={up:['down'],down:['up']};
 const voteClick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const box=b.closest('[data-pid]');if(!box)return;e.stopPropagation();need(()=>{const pid=box.dataset.pid,k=b.dataset.k,v=cache.votes[pid]||{};const name=(PL[pid]||{n:pid}).n;const on=!(v[k]||[]).includes(me);S.tog('votes',name,k,on,XC[k]);if(k==='fav'){try{sv['h-'+name]=on;keep();document.querySelectorAll('.pls li').forEach(l=>{if(l.dataset.id===name){const h=l.querySelector('.hb');if(h)h.setAttribute('aria-pressed',on)}})}catch(_){}}})};
 document.addEventListener('click',e=>{if(e.target.closest('.vt,.tg-rank'))voteClick(e)});
 function rxBtns(v){const f=k=>(v[k]||[]);return[['fav','♥'],['up','👍'],['down','👎']].map(([k,ic])=>`<button type="button" data-k="${k}" aria-pressed="${!!me&&f(k).includes(me)}" title="${esc(f(k).join(', '))}">${ic} ${f(k).length}</button>`).join('')}
-function drawAllVotes(){const V=cache.votes;document.querySelectorAll('.vt[data-pid]').forEach(vt=>{const v=V[vt.dataset.pid]||{};['up','down'].forEach(k=>{const b=vt.querySelector(`[data-k="${k}"]`);b.querySelector('i').textContent=(v[k]||[]).length;b.setAttribute('aria-pressed',!!me&&(v[k]||[]).includes(me));b.title=(v[k]||[]).join(', ')});const f=v.fav||[];vt.querySelector('.vf').textContent=f.length?'♥ '+f.join(', '):''});
- const ol=$$('tgRank');const rows=Object.keys(V).map(k=>{const v=V[k],n=x=>(v[x]||[]).length;return{k,v,s:n('fav')+n('up')-n('down'),t:n('fav')+n('up')+n('down')}}).filter(r=>r.t>0).sort((a,b)=>b.s-a.s).slice(0,25);
+function drawAllVotes(){const V=cache.votes;document.querySelectorAll('.vt[data-pid]').forEach(vt=>{const v=V[vt.dataset.pid]||{};['fav','up','down'].forEach(k=>{const b=vt.querySelector(`[data-k="${k}"]`);if(!b)return;b.querySelector('i').textContent=(v[k]||[]).length;b.setAttribute('aria-pressed',!!me&&(v[k]||[]).includes(me));b.title=(v[k]||[]).join(', ')});const f=v.fav||[];vt.querySelector('.vf').textContent=f.length?'♥ '+f.join(', '):''});
+ const ol=$$('tgRank');const rows=Object.keys(V).map(k=>{const v=V[k],n=x=>(v[x]||[]).length;return{k,v,s:n('up')-n('down'),f:n('fav'),t:n('fav')+n('up')+n('down')}}).filter(r=>r.t>0).sort((a,b)=>b.s-a.s||b.f-a.f).slice(0,25);
  ol.innerHTML=rows.length?rows.map((r,i)=>{const p=PL[r.k]||{n:r.k,t:''},f=r.v.fav||[],u=r.v.up||[];const op=OPEN.has(r.k);return`<li class="${isNew('pick',r.v.at,r.v.lastBy)?'new':''}"><button type="button" class="rh rh-b" data-open="${esc(r.k)}" aria-expanded="${op}"><span class="n">${i+1}</span><span><b>${esc(p.n)}</b> <em class="pt">${r.s}점</em><small>${esc(p.t)}${f.length?' · ♥ '+esc(f.join(', ')):''}${u.length?' · 👍 '+esc(u.join(', ')):''}</small></span><i class="chev" aria-hidden="true"></i></button><div class="pd-wrap"${op?'':' hidden'}>${detHTML(r.k,r.v)}</div><div class="tg-rx" data-pid="${esc(r.k)}">${rxBtns(r.v)}</div></li>`}).join(''):'<li class="tg-empty">아직 아무도 누르지 않았어요. 여수, 강진 메뉴의 갈 만한 곳에서 눌러 보세요.</li>'}
 S.on('votes',()=>{drawAllVotes();try{drawWheel()}catch(e){}});
 // 팀 체크리스트
@@ -668,7 +673,7 @@ $$('tgLbDel').onclick=e=>{e.preventDefault();const [id]=PH[lbI]||[];if(!id)retur
 // 룰렛
 let rv='yeosu',rot=0,spinning=false,seg=[];const cv=$$('rlCv'),cx=cv.getContext('2d');
 const COL=['#b3162b','#1a5c54','#e8c86a','#2f8a72','#d9534f','#5c3b1e','#3a6ea5','#94480d','#7a4f9a','#2a9d5c','#c96f2a','#4d5a66'];
-const score=v=>{const n=x=>(v&&v[x]||[]).length;return n('fav')+n('up')-n('down')};const liked=v=>!!v&&(((v.fav||[]).length)+((v.up||[]).length))>0;
+const score=v=>{const n=x=>(v&&v[x]||[]).length;return n('up')-n('down')};const liked=v=>!!v&&(((v.fav||[]).length)+((v.up||[]).length))>0;
 function cands(){return Object.entries(PL).filter(([k,p])=>p.v===rv&&liked(cache.votes[k])).map(([k,p])=>{const sc=score(cache.votes[k]);return{n:p.n,sc,w:Math.max(.5,sc)}}).sort((a,b)=>b.w-a.w).slice(0,12)}
 function drawWheel(){if(spinning)return;seg=cands();if(seg.length<2){cx.clearRect(0,0,cv.width,cv.width);cx.save();cx.translate(cv.width/2,cv.width/2);cx.beginPath();cx.arc(0,0,cv.width/2-8,0,Math.PI*2);cx.fillStyle='#f1efe6';cx.fill();cx.fillStyle='#7a7365';cx.textAlign='center';cx.font='26px Jua, sans-serif';cx.fillText('찜이나 좋아요를',0,-110);cx.fillText('2곳 이상 눌러 주세요',0,-76);cx.restore();$$('rlLeg').innerHTML=seg.length?`<li><i style="background:${COL[0]}"></i>${esc(seg[0].n)}<span>${seg[0].sc}점</span></li>`:'';return}const tot=seg.reduce((s,x)=>s+x.w,0)||1;let a=-Math.PI/2;seg.forEach(x=>{const da=x.w/tot*Math.PI*2;x.a0=a;x.a1=a+da;a+=da});drawWheelFrame(seg);
  $$('rlLeg').innerHTML=seg.map((x,i)=>`<li><i style="background:${COL[i%COL.length]}"></i>${esc(x.n)}<span>${Math.round(x.w/tot*100)}% · ${x.sc}점</span></li>`).join('')}
@@ -690,8 +695,8 @@ drawWheel();
 const REG={'여수':['yeosu'],'강진':['gangjin'],'여수에서 강진 가는 길 (섬섬길, 고흥, 벌교)':['road'],'강진에서 광주 가는 길 (나주)':['gwangju']};
 const plOut=$$('plOut');
 function planPrompt(f){const vs=REG[f.r]||[];const all=Object.entries(PL).filter(([,p])=>vs.includes(p.v));
- const sc=k=>{const v=cache.votes[k]||{},n=x=>(v[x]||[]).length;return{s:n('fav')+n('up')-n('down'),down:n('down')}};
- const voted=all.map(([k,p])=>({p,...sc(k)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,15);const disliked=all.map(([k,p])=>({p,...sc(k)})).filter(x=>x.s<0).map(x=>x.p.n);
+ const sc=k=>{const v=cache.votes[k]||{},n=x=>(v[x]||[]).length;return{s:n('up')-n('down'),down:n('down')}};
+ const voted=all.map(([k,p])=>({p,...sc(k)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.f-a.f).slice(0,15);const disliked=all.map(([k,p])=>({p,...sc(k)})).filter(x=>x.s<0).map(x=>x.p.n);
  const cand=all.slice(0,70).map(([,p])=>`- ${p.n} (${p.k||''}) ${p.d||''}`).join('\n');const eats=vs.flatMap(v=>[...document.querySelectorAll('#'+v+' .eat li')].map(li=>{const a=li.querySelector('.eh a'),w=li.querySelector('.when'),k=li.querySelector('.kind');return a?`${a.textContent}(${k?k.textContent:''}, 추천 끼니 ${w?w.textContent:''})`:''}).filter(Boolean));
  return `너는 한국 국내 여행 일정을 짜는 전문가야. 성인 4명(두 커플)이 자차로 이동하는 하루 일정을 짜 줘. 2026년 ${f.d}, 겨울(일몰 약 17시 20분). 지역: ${f.r}.
 출발: ${f.from} ${f.ft} / 도착: ${f.to} ${f.tt}. 도착 시간을 꼭 지키고, 이동 시간은 실제 한국 도로 기준으로 현실적으로 어림해.
@@ -724,10 +729,10 @@ S.on('plans',()=>{drawPlans();drawNews()});
 
 // 메인 화면: 가고 싶은 곳 순위
 const hv=document.createElement('section');hv.className='hv';hv.setAttribute('aria-labelledby','hvT');
-hv.innerHTML='<div class="hv-hd"><h2 id="hvT">🏆 가고 싶은 곳 순위</h2><a href="#pick" class="hv-all" data-hvall>전체 보기</a></div><ol class="hv-list" id="hvList"></ol><p class="hv-how">♥ 찜 1점 · 👍 좋아요 1점 · 👎 싫어요 −1점. 여수, 강진 메뉴의 갈 만한 곳에서 누르면 바로 반영돼요.</p>';
+hv.innerHTML='<div class="hv-hd"><h2 id="hvT">🏆 가고 싶은 곳 순위</h2><a href="#pick" class="hv-all" data-hvall>전체 보기</a></div><ol class="hv-list" id="hvList"></ol><p class="hv-how">점수는 👍 +1, 👎 −1. ♥ 찜은 점수에 안 들어가요. 갈 만한 곳, AI 추천, 인기 순위에서 누를 수 있어요.</p>';
 const la=document.querySelector('#home .letters-all');if(la)la.before(hv);else{const hm=document.getElementById('home');if(hm)hm.appendChild(hv)}
 hv.querySelector('[data-hvall]').addEventListener('click',()=>{setTimeout(()=>{const el=$$('tg-pick');if(el)el.scrollIntoView({block:'start'})},450)});
-function drawHome(){const V=cache.votes,ol=$$('hvList');if(!ol)return;const rows=Object.keys(V).map(k=>{const v=V[k],n=x=>(v[x]||[]).length;return{k,v,s:n('fav')+n('up')-n('down'),t:n('fav')+n('up')+n('down')}}).filter(r=>r.t>0).sort((a,b)=>b.s-a.s).slice(0,5);
+function drawHome(){const V=cache.votes,ol=$$('hvList');if(!ol)return;const rows=Object.keys(V).map(k=>{const v=V[k],n=x=>(v[x]||[]).length;return{k,v,s:n('up')-n('down'),f:n('fav'),t:n('fav')+n('up')+n('down')}}).filter(r=>r.t>0).sort((a,b)=>b.s-a.s||b.f-a.f).slice(0,5);
  const md=['🥇','🥈','🥉','4','5'];
  ol.innerHTML=rows.length?rows.map((r,i)=>{const p=PL[r.k]||{n:r.k,t:''};const who=[...new Set([...(r.v.fav||[]),...(r.v.up||[])])];const op=OPEN.has(r.k);return`<li><button type="button" class="hv-b" data-open="${esc(r.k)}" aria-expanded="${op}"><span class="m">${md[i]}</span><span class="nm"><b>${esc(p.n)}</b><small>${esc(p.t)}${who.length?' · '+esc(who.join(', ')):''}</small></span><span class="sc">${r.s}점</span><i class="chev" aria-hidden="true"></i></button><div class="pd-wrap"${op?'':' hidden'}>${detHTML(r.k,r.v)}</div></li>`}).join(''):'<li class="hv-empty">아직 투표가 없어요. <a href="#yeosu">여수</a>나 <a href="#gangjin">강진</a>의 갈 만한 곳에서 ♥나 👍를 눌러 보세요.</li>'}
 S.on('votes',drawHome);
